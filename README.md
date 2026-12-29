@@ -7,6 +7,24 @@ Aplikasi dibangun di atas **Google Apps Script** dengan **Google Sheets** sebaga
 **Author:** Naufal Daffa Erlangga
 **Copyright:** © 2026 Naufal Daffa Erlangga
 
+## Tampilan Aplikasi
+
+![Halaman login dengan Google](docs/login.png)
+
+![Dashboard inventaris](docs/dashboard.png)
+
+![Log aktivitas peminjaman](docs/log-aktivitas.png)
+
+![Manajemen barang dan stok unit](docs/manajemen-barang.png)
+
+| Tambah unit dari barang yang sudah ada | Tambah jenis barang baru |
+|---|---|
+| ![Tambah unit barang ada](docs/tambah-unit-barang-ada.png) | ![Tambah unit barang baru](docs/tambah-unit-barang-baru.png) |
+
+![Cetak label QR code unit](docs/label-qr.png)
+
+![Manajemen pengguna](docs/manajemen-pengguna.png)
+
 ## Latar Belakang
 
 Pencatatan peminjaman aset IT sebelumnya dilakukan manual sehingga sulit mengetahui aset mana yang sedang dipinjam, siapa peminjamnya, dan kapan harus kembali. Aplikasi ini menyelesaikan masalah tersebut dengan satu pintu digital: katalog aset per unit, alur pinjam–kembali yang tercatat, label barcode untuk identifikasi cepat, dan login terbatas domain instansi agar hanya pegawai yang dapat mengakses.
