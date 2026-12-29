@@ -9,21 +9,21 @@ Aplikasi dibangun di atas **Google Apps Script** dengan **Google Sheets** sebaga
 
 ## Tampilan Aplikasi
 
-![Halaman login dengan Google](docs/login.png)
+![Halaman login dengan Google](docs/login.jpg)
 
-![Dashboard inventaris](docs/dashboard.png)
+![Dashboard inventaris](docs/dashboard.jpg)
 
-![Log aktivitas peminjaman](docs/log-aktivitas.png)
+![Log aktivitas peminjaman](docs/log-aktivitas.jpg)
 
-![Manajemen barang dan stok unit](docs/manajemen-barang.png)
+![Manajemen barang dan stok unit](docs/manajemen-barang.jpg)
 
 | Tambah unit dari barang yang sudah ada | Tambah jenis barang baru |
 |---|---|
-| ![Tambah unit barang ada](docs/tambah-unit-barang-ada.png) | ![Tambah unit barang baru](docs/tambah-unit-barang-baru.png) |
+| ![Tambah unit barang ada](docs/tambah-unit-barang-ada.jpg) | ![Tambah unit barang baru](docs/tambah-unit-barang-baru.jpg) |
 
-![Cetak label QR code unit](docs/label-qr.png)
+![Cetak label QR code unit](docs/label-qr.jpg)
 
-![Manajemen pengguna](docs/manajemen-pengguna.png)
+![Manajemen pengguna](docs/manajemen-pengguna.jpg)
 
 ## Latar Belakang
 
