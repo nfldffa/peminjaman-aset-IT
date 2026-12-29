@@ -4,7 +4,7 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peminjaman Aset IT — Badan Komunikasi Pemerintah RI</title>
+<title><?= appName ?> — <?= orgName ?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -128,8 +128,8 @@ html[data-theme="dark"] .cselect.open .cselect-btn{box-shadow:0 0 0 3px rgba(242
 .brand .t2{font-size:11.5px;font-weight:600;line-height:1.4;margin-top:3px;color:var(--gold)}
 .nav{flex:1;padding:14px;display:flex;flex-direction:column;gap:5px;overflow-y:auto}
 .nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;color:var(--sidebar-text);font-size:14px;font-weight:600;cursor:pointer;text-align:left;border-radius:12px;transition:all .15s;font-family:inherit}
-.nav button:hover{background:rgba(227,199,126,.14);transform:translateX(2px)}
-.nav button.active{background:rgba(242,194,48,.18);color:var(--gold-hi);font-weight:700}
+.nav button{position:relative;border:1px solid transparent;transition:background .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease,transform .28s cubic-bezier(.22,1,.36,1)}.nav button svg{transition:color .28s ease,transform .28s cubic-bezier(.22,1,.36,1)}.nav button:hover{background:linear-gradient(90deg,rgba(96,165,250,.16),rgba(96,165,250,.05));border-color:rgba(147,197,253,.22);color:#fff;transform:none}.nav button:hover svg{color:var(--gold-hi);transform:none}.nav button,.nav button:hover,.nav button:active{transform:none!important}
+.nav button.active{background:linear-gradient(90deg,#f6c945,#eab308);border-color:rgba(255,255,255,.28);color:#172554;font-weight:800;box-shadow:0 8px 20px rgba(234,179,8,.24),inset 0 1px 0 rgba(255,255,255,.45)}.nav button.active:hover{background:linear-gradient(90deg,#fbd24f,#f0b90b);color:#172554;transform:none}.nav button.active svg{color:#172554}
 .side-foot{padding:16px 18px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;display:flex;flex-direction:column;gap:8px}
 .side-foot .email{opacity:.95;word-break:break-all;font-size:12px;font-weight:600}
 .role-badge{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(242,194,48,.2);color:var(--gold-hi);font-size:10.5px;font-weight:800;text-transform:uppercase;width:fit-content}
@@ -226,6 +226,12 @@ tbody tr:hover td{background:var(--bg)}
 .stat .l{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.user-form-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr .8fr;gap:12px;align-items:end}
+.user-form-grid label{min-height:28px;display:flex;align-items:flex-end;margin-top:0}
+.user-form-grid input,.user-form-grid .cselect{margin:5px 0 0;height:44px}
+.user-form-grid .cselect-btn{height:44px}
+@media(max-width:1100px){.user-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.user-form-grid{grid-template-columns:1fr}}
 .overlay{position:fixed;inset:0;background:rgba(5,10,20,.55);display:none;z-index:25;backdrop-filter:blur(3px)}
 .overlay.show{display:block}
 .skel{height:18px;background:linear-gradient(90deg,var(--border) 25%,var(--bg) 50%,var(--border) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:8px;margin:10px 0}
@@ -238,7 +244,7 @@ tbody tr:hover td{background:var(--bg)}
   .hamb{display:inline-flex}
   #toastWrap{left:16px;right:16px;max-width:none}
 }
-@media print{.sidebar,.topbar,.no-print,#toastWrap,.modal-bg,.portal-screen{display:none!important}.main{margin:0;padding:0}.card{box-shadow:none;border:0}}
+html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}button,input,select,.card,.stat,.tag,.cselect-btn{transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .18s cubic-bezier(.22,1,.36,1),opacity .22s ease}button:hover{transform:translateY(-1px)}button:active{transform:translateY(0) scale(.98)}input:focus,select:focus{box-shadow:0 0 0 4px rgba(242,194,48,.16);border-color:var(--gold)}tbody tr{transition:background-color .18s ease}.modal-bg{display:flex;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s}.modal-bg.open{visibility:visible;pointer-events:auto}.modal-box{opacity:0;transform:translateY(18px) scale(.97);transition:opacity .3s ease,transform .34s cubic-bezier(.22,1,.36,1);will-change:transform,opacity;animation:none}.modal-bg.open .modal-box{opacity:1;transform:translateY(0) scale(1)}#grpKodeLama,#grpKodeBaru{animation:fadeSlide .34s cubic-bezier(.22,1,.36,1)}@keyframes pageEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}#page.page-enter{animation:pageEnter .34s cubic-bezier(.22,1,.36,1)}.toast{animation:slideIn .32s cubic-bezier(.22,1,.36,1)}.cselect-menu{animation:fadeSlide .22s cubic-bezier(.22,1,.36,1);transform-origin:top center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}@media print{.sidebar,.topbar,.no-print,#toastWrap,.modal-bg,.portal-screen{display:none!important}.main{margin:0;padding:0}.card{box-shadow:none;border:0}}
 </style>
 </head>
 <body>
@@ -254,8 +260,8 @@ tbody tr:hover td{background:var(--bg)}
     <div class="auth-logo-wrap">
       <img class="bakom-logo-img" alt="Logo BAKOM RI">
     </div>
-    <div class="auth-org">Badan Komunikasi Pemerintah Republik Indonesia</div>
-    <h2 class="auth-title">Peminjaman Aset IT</h2>
+    <div class="auth-org"><?= orgName ?></div>
+    <h2 class="auth-title"><?= appName ?></h2>
     <p class="auth-sub" id="portalSubText">Memuat sistem...</p>
     <div id="portalBody">
       <div class="skel" style="height:44px"></div>
@@ -266,12 +272,12 @@ tbody tr:hover td{background:var(--bg)}
 
 <nav class="sidebar" id="sidebar">
   <div class="brand">
-    <div class="brand-logo" title="Badan Komunikasi Pemerintah Republik Indonesia">
+    <div class="brand-logo" title="<?= orgName ?>">
       <img class="bakom-logo-img" alt="Logo BAKOM RI">
     </div>
     <div>
-      <div class="t1">Peminjaman Aset IT</div>
-      <div class="t2">Badan Komunikasi Pemerintah<br>Republik Indonesia</div>
+      <div class="t1"><?= appName ?></div>
+      <div class="t2"><?= orgName ?></div>
     </div>
   </div>
   <div class="nav" id="nav"></div>
@@ -318,8 +324,10 @@ var SCAN_FOTO_DATAURL = "<?= scanFotoDataUrl ?>";
 var GOOGLE_CLIENT_ID = "<?= googleClientId ?>";
 var OAUTH_SESSION_TOKEN = "<?= oauthSessionToken ?>";
 var OAUTH_ERROR = "<?= oauthError ?>";
-var DIVISI_OPTIONS = ['Deputi 1', 'Deputi 2', 'Deputi 3', 'Deputi 4', 'Sekretariat'];
-var STATE = null;
+var DIVISI_OPTIONS = JSON.parse(<?= validDivisiJson ?>);
+var ALLOWED_SUFFIX = "<?= allowedSuffix ?>";
+var APP_TIMEZONE = "<?= appTimezone ?>";
+var STATE = <?= initialStateJson ?>;
 var IS_BUSY = false;
 var DEV_SIM_USER = false;
 var HAS_ENTERED_APP = false;
@@ -328,7 +336,7 @@ var SELECTED_BORROWER = null;
 var EXTERNAL_BORROW_DONE = false;
 var EXTERNAL_LAST_ACTION = ''; // 'pinjam' | 'kembali' — aksi scan terakhir yang berhasil
 var SCAN_FOTO_CACHE = {};
-var LOGO_DRIVE_ID = '1HUBxpo73AG2rFfSzMjegFKXNExu209iF';
+var LOGO_DRIVE_ID = "<?= logoFileId ?>";
 var CSELECT_DATA = {};
 
 function page(){ return document.getElementById('page'); }
@@ -738,10 +746,10 @@ function esc(s){ var d = document.createElement('div'); d.textContent = s == nul
 function fmt(d){
   if (!d) return '-';
   var dt = new Date(d);
-  return isNaN(dt.getTime()) ? String(d) : dt.toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  return isNaN(dt.getTime()) ? String(d) : dt.toLocaleString('id-ID',{timeZone:APP_TIMEZONE,day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 }
 function fmtToday(){
-  return new Date().toLocaleDateString('id-ID', { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
+  return new Date().toLocaleDateString('id-ID', { timeZone:APP_TIMEZONE, weekday:'long', day:'2-digit', month:'long', year:'numeric' });
 }
 function table(head, rows, empty){
   if (!rows.length) return '<div style="padding:16px 0;color:var(--muted);font-style:italic">' + (empty || 'Tidak ada data') + '</div>';
@@ -785,7 +793,8 @@ function renderExternalScanPage(){
   var activeLoanForMe = null;
   var activeLoanOther = null;
   if (unitObj && STATE && STATE.pinjamAktif) {
-    var myEmail = SELECTED_BORROWER ? String(SELECTED_BORROWER.email).toLowerCase() : '';
+    SELECTED_BORROWER = (STATE && STATE.user) ? STATE.user : (STATE.borrowers || []).find(function(b){ return String(b.email).toLowerCase() === String(STATE.email || '').toLowerCase(); }) || null;
+  var myEmail = SELECTED_BORROWER ? String(SELECTED_BORROWER.email).toLowerCase() : String((STATE && STATE.email) || '').toLowerCase();
     STATE.pinjamAktif.forEach(function(p){
       if (normUnitCode(p.kode_unik) !== normUnitCode(EXTERNAL_UNIT_CODE)) return;
       if (myEmail && String(p.email).toLowerCase() === myEmail) {
@@ -820,6 +829,7 @@ function renderExternalScanPage(){
         '<div class="info-row"><span class="info-lbl">Barang</span><span class="info-val">' + esc(unitObj.nama) + '</span></div>' +
         '<div class="info-row"><span class="info-lbl">Kode Unit</span><span class="info-val"><code>' + esc(unitObj.kode_unik) + '</code></span></div>' +
         (unitObj.bmn ? '<div class="info-row"><span class="info-lbl">BMN</span><span class="info-val"><code>' + esc(unitObj.bmn) + '</code></span></div>' : '') +
+        '<div class="info-row"><span class="info-lbl">Lokasi Simpan</span><span class="info-val">' + esc(unitObj.lokasi || 'Belum diatur') + '</span></div>' +
         '<div class="info-row"><span class="info-lbl">' + (isReturnMode ? 'Tanggal Kembali' : 'Tanggal Pinjam') + '</span><span class="info-val">' + esc(fmtToday()) + '</span></div>' +
         '<div class="info-row"><span class="info-lbl">Status Unit</span><span class="info-val">' +
           (isReturnMode ? '<span class="tag t-warn">Dipinjam oleh Anda</span>'
@@ -871,24 +881,13 @@ function renderExternalScanPage(){
       : '<div style="width:100%;height:180px;border-radius:14px;border:1.5px dashed var(--border);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);margin-bottom:14px"><i data-lucide="package" style="width:30px;height:30px"></i><div style="font-size:12.5px;font-weight:600">Foto barang belum tersedia</div></div>';
   }
 
-  var borrowerBoxHtml = SELECTED_BORROWER
-    ? '<div class="selected-pill">' +
-        '<div>' +
-          '<div>' + esc(SELECTED_BORROWER.nama) + '</div>' +
-          '<div style="font-size:11px;font-weight:600;opacity:.85">' + esc(SELECTED_BORROWER.email) + (SELECTED_BORROWER.divisi ? ' • ' + esc(SELECTED_BORROWER.divisi) : '') + '</div>' +
-        '</div>' +
-        '<button type="button" class="sec" style="padding:4px 9px;font-size:11.5px" onclick="clearSelectedBorrower()">Ganti</button>' +
-      '</div>'
-    : '<div class="ac-wrap">' +
-        '<input id="pubNameSearch" autocomplete="off" placeholder="Ketik huruf awal nama Anda, n..." oninput="filterBorrowerPrefix()" onfocus="filterBorrowerPrefix()" ' + (!unitObj ? 'disabled' : '') + '>' +
-        '<div class="ac-list" id="borrowerAcList"></div>' +
-      '</div>';
+  var borrowerBoxHtml = '<div class="selected-pill"><div><div>' + esc(SELECTED_BORROWER ? SELECTED_BORROWER.nama : STATE.email) + '</div><div style="font-size:11px;font-weight:600;opacity:.85">' + esc(STATE.email || '') + (SELECTED_BORROWER && SELECTED_BORROWER.divisi ? ' • ' + esc(SELECTED_BORROWER.divisi) : '') + '</div></div></div>';
 
   document.getElementById('portalBody').innerHTML =
     photoHtml +
     unitDetailHtml +
     alertBannerHtml +
-    '<label>Pilih Nama Peminjam Terdaftar</label>' +
+    '<label>Peminjam (Akun Login)</label>' +
     borrowerBoxHtml +
     '<button type="button" id="btnPubConfirm" class="act btn-ico" style="width:100%;margin-top:16px;padding:13px" ' +
       (!canScan ? 'disabled' : '') + ' onclick="doPublicScan()">' +
@@ -896,7 +895,7 @@ function renderExternalScanPage(){
     '</button>';
 
   refreshIcons();
-  if (unitObj && unitObj.foto && String(unitObj.foto).indexOf('sheets-images-rt') !== -1) {
+  if (unitObj) {
     var fotoCode = EXTERNAL_UNIT_CODE;
     var fotoImg = document.getElementById('scanFotoImg');
     if (fotoImg && SCAN_FOTO_CACHE[fotoCode]) {
@@ -993,13 +992,13 @@ function doPublicScan(){
 
   IS_BUSY = true;
   var btn = document.getElementById('btnPubConfirm');
-  if (btn) { btn.disabled = true; btn.textContent = 'Mencatat...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Mencatat...'; } var scanUnitNow = (STATE.unit || []).find(function(x){ return String(x.kode_unik) === String(EXTERNAL_UNIT_CODE); }); var scanIsReturn = scanUnitNow && scanUnitNow.status === 'Dipinjam'; showAlert('ok', scanIsReturn ? 'Pengembalian Tercatat' : 'Peminjaman Tercatat', 'Perubahan telah disimpan.');
 
   google.script.run.withSuccessHandler(function(r){
     IS_BUSY = false;
     var isReturn = r.action === 'kembali';
-    showAlert(r.ok ? 'ok' : 'err', r.ok ? (isReturn ? 'Pengembalian Tercatat' : 'Peminjaman Tercatat') : (isReturn ? 'Pengembalian Gagal' : 'Peminjaman Gagal'), r.message);
-    if (r.state) STATE = r.state;
+    if (!r.ok) showAlert('err', isReturn ? 'Pengembalian Gagal' : 'Peminjaman Gagal', r.message);
+    if (r.state) STATE = r.state; if (r.ok && r.rev && STATE) STATE.rev = r.rev; if (r.ok && STATE) { var su = (STATE.unit || []).find(function(x){ return String(x.kode_unik) === String(EXTERNAL_UNIT_CODE); }); if (su) su.status = isReturn ? 'Tersedia' : 'Dipinjam'; if (isReturn) STATE.pinjamAktif = (STATE.pinjamAktif || []).filter(function(x){ return String(x.kode_unik) !== String(EXTERNAL_UNIT_CODE); }); }
     if (r.ok) {
       EXTERNAL_LAST_ACTION = r.action || 'pinjam';
       EXTERNAL_BORROW_DONE = true;
@@ -1009,7 +1008,7 @@ function doPublicScan(){
     IS_BUSY = false;
     showAlert('err', 'Gangguan Koneksi', e.message || 'Gagal mencatat hasil scan');
     renderExternalScanPage();
-  }).apiPublicScan(getSessionToken(), EXTERNAL_UNIT_CODE, SELECTED_BORROWER.email, genReqId());
+  }); enqueueMutation('apiPublicScan', [EXTERNAL_UNIT_CODE, SELECTED_BORROWER.email], '', false, 'scan', null);
 }
 
 // Halaman Login (registrasi publik ditutup)
@@ -1036,7 +1035,7 @@ function openAuthPortal(tab, prefillEmail){
   document.getElementById('portalBody').innerHTML =
     // --- LOGIN PASSWORD DINONAKTIFKAN ---
     // '<label>Email Instansi atau Gmail Pengecualian</label>' +
-    // '<input id="loginEmail" type="email" placeholder="nama@gca.go.id" value="' + esc(defaultLoginEmail) + '" onkeydown="if(event.key===\'Enter\')doLoginPassword()">' +
+    // '<input id="loginEmail" type="email" placeholder="nama@email" value="' + esc(defaultLoginEmail) + '" onkeydown="if(event.key===\'Enter\')doLoginPassword()">' +
     // '<label>Password</label>' +
     // '<div class="pass-wrap">' +
     // '<input id="loginPass" type="password" placeholder="Masukkan password Anda" onkeydown="if(event.key===\'Enter\')doLoginPassword()">' +
@@ -1052,7 +1051,7 @@ function openAuthPortal(tab, prefillEmail){
         'Masuk dengan Google' +
       '</button>' +
     '</div>' +
-    '<div class="google-note">Hanya email <b>@gca.go.id</b> (dan Gmail pengecualian) yang dapat masuk.<br>Akun @gca.go.id yang belum terdaftar akan dibuatkan akun Pegawai otomatis.</div>' +
+    '<div class="google-note">Hanya email <b>' + esc(ALLOWED_SUFFIX) + '</b> (dan Gmail pengecualian) yang dapat masuk.<br>Akun ' + esc(ALLOWED_SUFFIX) + ' yang belum terdaftar akan dibuatkan akun Pegawai otomatis.</div>' +
     '<div style="text-align:center;margin-top:14px;font-size:12.5px;color:var(--muted)">Belum punya akun? Hubungi admin IT untuk dibuatkan akun.</div>';
   // attachClearOnInput(['loginEmail', 'loginPass']); // dinonaktifkan bersama form password di atas
   setTimeout(initGoogleSignIn, 50);
@@ -1060,7 +1059,7 @@ function openAuthPortal(tab, prefillEmail){
 }
 
 function doRegister(){
-  showAlert('warn', 'Registrasi Ditutup', 'Pendaftaran akun baru ditutup. Hubungi admin IT untuk dibuatkan akun, atau masuk dengan Google (@gca.go.id).');
+  showAlert('warn', 'Registrasi Ditutup', 'Pendaftaran akun baru ditutup. Hubungi admin IT untuk dibuatkan akun, atau masuk dengan Google (' + ALLOWED_SUFFIX + ').');
 }
 
 function googleClientIdConfigured(){
@@ -1099,7 +1098,7 @@ function doLoginGoogle(){
     IS_BUSY = false;
     if (wrap) wrap.style.opacity = '';
     showAlert('err', 'Gagal Login Google', e.message || 'Terjadi gangguan saat menyiapkan login Google.');
-  }).apiGetGoogleAuthUrl();
+  }).apiGetGoogleAuthUrl(EXTERNAL_UNIT_CODE);
 }
 
 // Form password sedang di-comment, jadi fungsi ini tidak dipanggil dari mana pun.
@@ -1110,18 +1109,12 @@ function doLoginPassword(){
   var elEmail = document.getElementById('loginEmail');
   var elPass = document.getElementById('loginPass');
   var email = elEmail.value.trim().toLowerCase();
-  var pass = elPass.value;
 
   var firstInvalid = null;
   if (!email) {
     markFieldError(elEmail, 'Email wajib diisi');
     if (!firstInvalid) firstInvalid = elEmail;
   }
-  if (!pass) {
-    markFieldError(elPass, 'Password wajib diisi');
-    if (!firstInvalid) firstInvalid = elPass;
-  }
-
   if (firstInvalid) {
     firstInvalid.focus();
     showAlert('warn', 'Form Belum Lengkap', 'Email dan Password wajib diisi sebelum masuk.');
@@ -1179,12 +1172,11 @@ function applyServerResponse(r, fallbackSuccessTitle){
   IS_BUSY = false;
   setSyncIndicator(false, 'Tersinkron');
   if (r.ok) {
-    showAlert('ok', fallbackSuccessTitle || 'Berhasil', r.message || 'Perubahan telah disimpan.');
-  } else {
+    } else {
     showAlert('err', 'Operasi Ditolak', r.message || 'Gagal memproses permintaan.');
   }
 
-  if (r.state) {
+  if (r.ok && r.rev && STATE) STATE.rev = r.rev; if (r.state) {
     STATE = r.state;
     if (!STATE.authenticated || !STATE.registered) {
       HAS_ENTERED_APP = false;
@@ -1194,7 +1186,12 @@ function applyServerResponse(r, fallbackSuccessTitle){
     renderSidebarMeta();
     if (HAS_ENTERED_APP) go(current);
   } else if (r.conflict || !r.ok) {
-    loadState(false);
+    if (STATE && STATE.scanFotoDataUrl) SCAN_FOTO_DATAURL = STATE.scanFotoDataUrl;
+if (STATE && STATE.authenticated && EXTERNAL_UNIT_CODE && SCAN_FOTO_DATAURL) {
+  var preloadFoto = new Image();
+  preloadFoto.src = SCAN_FOTO_DATAURL;
+  preloadFoto.decode().then(function(){ SCAN_FOTO_CACHE[EXTERNAL_UNIT_CODE] = SCAN_FOTO_DATAURL; initView(STATE); }).catch(function(){ initView(STATE); });
+} else if (STATE && STATE.authenticated) { initView(STATE); } else { loadState(false); }
   }
 }
 
@@ -1216,7 +1213,12 @@ function loadState(notify){
 }
 
 document.addEventListener('visibilitychange', function(){
-  if (!document.hidden && !IS_BUSY && STATE) loadState(false);
+  if (!document.hidden && !IS_BUSY && STATE) if (STATE && STATE.scanFotoDataUrl) SCAN_FOTO_DATAURL = STATE.scanFotoDataUrl;
+if (STATE && STATE.authenticated && EXTERNAL_UNIT_CODE && SCAN_FOTO_DATAURL) {
+  var preloadFoto = new Image();
+  preloadFoto.src = SCAN_FOTO_DATAURL;
+  preloadFoto.decode().then(function(){ SCAN_FOTO_CACHE[EXTERNAL_UNIT_CODE] = SCAN_FOTO_DATAURL; initView(STATE); }).catch(function(){ initView(STATE); });
+} else if (STATE && STATE.authenticated) { initView(STATE); } else { loadState(false); }
 });
 
 setInterval(function(){
@@ -1224,8 +1226,13 @@ setInterval(function(){
   var activeTag = document.activeElement ? document.activeElement.tagName : '';
   if (activeTag === 'INPUT' || activeTag === 'SELECT') return;
   if (document.querySelector('.cselect.open')) return;
-  loadState(false);
-}, 12000);
+  if (STATE && STATE.scanFotoDataUrl) SCAN_FOTO_DATAURL = STATE.scanFotoDataUrl;
+if (STATE && STATE.authenticated && EXTERNAL_UNIT_CODE && SCAN_FOTO_DATAURL) {
+  var preloadFoto = new Image();
+  preloadFoto.src = SCAN_FOTO_DATAURL;
+  preloadFoto.decode().then(function(){ SCAN_FOTO_CACHE[EXTERNAL_UNIT_CODE] = SCAN_FOTO_DATAURL; initView(STATE); }).catch(function(){ initView(STATE); });
+} else if (STATE && STATE.authenticated) { initView(STATE); } else { loadState(false); }
+}, 3000);
 
 // Router & Navigasi
 var NAV = [
@@ -1290,14 +1297,14 @@ function go(id){
     id = (role === 'admin') ? 'dashboard' : 'trx';
     targetNav = NAV.find(function(x){ return x.id === id; });
   }
-  current = id;
+  var savedSearch = {}; ['qTrx','qStock','qBrg','qUnit'].forEach(function(k){ var el = document.getElementById(k); if (el) savedSearch[k] = el.value; }); var savedScroll = window.scrollY || 0; var prevPage = current; current = id;
   document.getElementById('pageTitle').textContent = targetNav.title;
   renderNav();
-  PAGES[id]();
+  PAGES[id](); Object.keys(savedSearch).forEach(function(k){ var el = document.getElementById(k); if (el && savedSearch[k]) { el.value = savedSearch[k]; el.dispatchEvent(new Event('input', { bubbles: true })); } }); if (prevPage !== id) { var contentEl = document.getElementById('page'); if (contentEl) { contentEl.classList.remove('page-enter'); void contentEl.offsetWidth; contentEl.classList.add('page-enter'); } } if (savedScroll) window.scrollTo(0, savedScroll);
   refreshIcons();
 }
 
-function initView(state){
+function initView(state){ if (HAS_ENTERED_APP && current === 'labels' && document.getElementById('qrlist') && document.getElementById('qrlist').children.length && state && state.authenticated) { STATE = state; return; }
   STATE = state;
   if (EXTERNAL_UNIT_CODE) {
     if (state && state.authenticated && state.registered) {
@@ -1429,7 +1436,7 @@ function pgInventory(){
   '<div class="card">' +
     '<div class="card-head"><h3>Daftar Unit Fisik Individual</h3>' +
     '<input id="qUnit" class="search-box" placeholder="Cari kode unik / barang..." oninput="filterTable(\'qUnit\',\'tblUnit\')"></div>' +
-    '<div id="tblUnit">' + table(['Barang','Kode Unik','Status','Kondisi','BMN','Aksi'],
+    '<div id="tblUnit">' + table(['Barang','Kode Unik','Status','Kondisi','BMN','Lokasi','Aksi'],
       sortedUnits.map(function(u){
         var kond = String(u.kondisi || 'Baik').trim();
         var isMaintenance = kond.toLowerCase() === 'maintenance';
@@ -1443,11 +1450,13 @@ function pgInventory(){
           '<span class="tag ' + (!isDipinjam ? 't-ok' : 't-no') + '">' + esc(u.status) + '</span>',
           '<span class="tag ' + (!isMaintenance ? 't-ok' : 't-warn') + '">' + esc(labelKond) + '</span>',
           (u.bmn ? '<code>' + esc(u.bmn) + '</code>' : '<span style="color:var(--muted)">—</span>'),
-          '<div class="act-group">' +
-            '<button class="sec btn-ico" onclick="doSetUnitStatus(\'' + esc(u.kode_unik) + '\',\'' + nextStatus + '\')"><i data-lucide="refresh-ccw"></i> Set ' + nextStatus + '</button>' +
-            '<button class="sec btn-ico" onclick="doUpdateUnitKondisi(\'' + esc(u.kode_unik) + '\',\'' + nextKond + '\')"><i data-lucide="wrench"></i> Set ' + nextKond + '</button>' +
-            '<button class="danger btn-ico" onclick="confirmDeleteUnit(\'' + esc(u.kode_unik) + '\')"><i data-lucide="trash-2"></i></button>' +
-          '</div>'
+          '<select onchange="doUpdateUnitLokasi(\'' + esc(u.kode_unik) + '\', this.value, this)">' + (STATE.validLokasi || ['Belum diatur','Loker 1','Loker 2','Gudang']).map(function(l){ return '<option value="' + l + '"' + ((u.lokasi || 'Belum diatur') === l ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select>',
+          '<select aria-label="Aksi unit ' + esc(u.kode_unik) + '" onchange="doUnitAction(\'' + esc(u.kode_unik) + '\', this)">' +
+            '<option value="">Aksi</option>' +
+            '<option value="status:' + nextStatus + '">Set ' + nextStatus + '</option>' +
+            '<option value="kondisi:' + nextKond + '">Set ' + nextKond + '</option>' +
+            '<option value="hapus">Hapus</option>' +
+          '</select>'
         ];
       }), 'Belum ada unit') + '</div>' +
   '</div>';
@@ -1483,26 +1492,40 @@ function modalAddBrg(){
       '<div><label>Kode Baru (maks 10 karakter)</label><input id="addKodeBaru" maxlength="10" placeholder="PRJ, MIC"></div>' +
       '<div style="margin-top:12px"><label>Nama Barang</label><input id="addNama" maxlength="60" placeholder="Laptop Dell Latitude"></div>' +
     '</div>' +
-    '<div style="margin-top:12px"><label>Jumlah Unit Baru</label><input id="addQty" type="number" min="1" max="200" value="1"></div>' +
+    '<div style="margin-top:12px"><label>Jumlah Unit Baru</label><input id="addQty" type="number" min="1" max="200" value="1" oninput="renderAddBmn()"></div>' +
+    '<div id="addBmnWrap" style="margin-top:12px"></div>' +
+    '<div style="margin-top:12px"><label>Lokasi Barang</label><select id="addLokasi">' + (STATE.validLokasi || ['Belum diatur','Loker 1','Loker 2','Gudang']).map(function(l){ return '<option value="' + esc(l) + '">' + esc(l) + '</option>'; }).join('') + '</select></div>' +
+    '<div style="margin-top:12px"><label>Foto Barang</label><input id="addFoto" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewAddFoto(this)"><div id="addFotoPreview" style="margin-top:8px"></div></div>' +
     '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">' +
       '<button class="sec" onclick="closeModal()">Batal</button>' +
       '<button class="act btn-ico" onclick="doCreateBarang()"><i data-lucide="plus-circle"></i> Simpan & Generate Unit</button>' +
     '</div>'
   );
   setAddBrgMode(ADD_BRG_MODE);
+  renderAddBmn();
   attachClearOnInput(['addKodeBaru', 'addNama', 'addQty']);
 }
   
+function renderAddBmn(){
+  var wrap = document.getElementById('addBmnWrap');
+  var qtyEl = document.getElementById('addQty');
+  if (!wrap || !qtyEl) return;
+  var old = Array.from(wrap.querySelectorAll('.add-bmn')).map(function(x){ return x.value; });
+  var qty = Math.max(1, Math.min(200, parseInt(qtyEl.value, 10) || 1));
+  wrap.innerHTML = '<label>BMN per Unit</label>' + Array.from({length:qty}, function(_,i){
+    return '<input class="add-bmn" maxlength="40" placeholder="BMN unit ' + (i+1) + '" value="' + esc(old[i] || '') + '">';
+  }).join('');
+}
 function setAddBrgMode(mode){
-  ADD_BRG_MODE = mode;
+  var modalBoxEl = document.getElementById('modalBox'); var modalH0 = modalBoxEl ? modalBoxEl.offsetHeight : 0; ADD_BRG_MODE = mode;
   var lama = document.getElementById('grpKodeLama');
   var baru = document.getElementById('grpKodeBaru');
   if (lama) lama.style.display = mode === 'lama' ? '' : 'none';
-  if (baru) baru.style.display = mode === 'baru' ? '' : 'none';
+  if (baru) baru.style.display = mode === 'baru' ? '' : 'none'; var grpAktif = mode === 'lama' ? lama : baru; if (grpAktif) { grpAktif.style.animation = 'none'; void grpAktif.offsetWidth; grpAktif.style.animation = ''; }
   var bL = document.getElementById('segLama');
   var bB = document.getElementById('segBaru');
   if (bL) bL.className = mode === 'lama' ? 'act' : 'sec';
-  if (bB) bB.className = mode === 'baru' ? 'act' : 'sec';
+  if (bB) bB.className = mode === 'baru' ? 'act' : 'sec'; if (modalBoxEl && modalH0) { var modalH1 = modalBoxEl.offsetHeight; if (modalH1 !== modalH0) { modalBoxEl.style.height = modalH0 + 'px'; modalBoxEl.style.overflow = 'hidden'; modalBoxEl.style.transition = 'height .38s cubic-bezier(.22,1,.36,1),opacity .3s ease,transform .34s cubic-bezier(.22,1,.36,1)'; requestAnimationFrame(function(){ modalBoxEl.style.height = modalH1 + 'px'; }); setTimeout(function(){ modalBoxEl.style.height = ''; modalBoxEl.style.overflow = ''; modalBoxEl.style.transition = ''; }, 400); } }
 }
 
 function updateAddNamaInfo(){
@@ -1531,6 +1554,7 @@ function modalEditBarang(kode){
     '<label>Total Unit Stok Minimal ' + minAllowed + '</label>' +
     '<input id="edTotalUnit" type="number" min="' + minAllowed + '" max="200" value="' + units.length + '">' +
     '<div style="font-size:11.5px;color:var(--muted);margin-top:4px">Menambah angka otomatis membuat kode unit baru; mengurangi angka menghapus unit berstatus Tersedia.</div>' +
+    '<div style="margin-top:12px"><label>BMN per Unit</label>' + units.map(function(u){ return '<div style="display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center"><b>' + esc(u.kode_unik) + '</b><input class="ed-bmn" data-unit="' + esc(u.kode_unik) + '" maxlength="40" placeholder="BMN unit ' + esc(u.kode_unik) + '" value="' + esc(u.bmn || '') + '"></div>'; }).join('') + '</div>' +
     '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">' +
       '<button class="sec" onclick="closeModal()">Batal</button>' +
       '<button class="act btn-ico" onclick="doUpdateBarang(\'' + esc(b.kode) + '\')"><i data-lucide="save"></i> Simpan Perubahan</button>' +
@@ -1580,11 +1604,10 @@ function pgUsers(){
 
   page().innerHTML =
   '<div class="card" id="cardAddUsr"><h3>Tambah Pengguna Baru</h3>' +
-    '<div class="grid-2">' +
-      '<div><label>Email Instansi atau Gmail Pengecualian</label><input id="newUsrEmail" type="email" placeholder="pegawai@gca.go.id"></div>' +
+    '<div class="user-form-grid">' +
+      '<div><label>Email Instansi atau Gmail Pengecualian</label><input id="newUsrEmail" type="email" placeholder="pegawai' + esc(ALLOWED_SUFFIX) + '"></div>' +
       '<div><label>Nama Lengkap</label><input id="newUsrNama" maxlength="60" placeholder="Damon Albarn"></div>' +
       '<div><label>Divisi / Unit Kerja</label>' + divisiSelectHtml + '</div>' +
-      '<div><label>Password Login Minimal 6 Karakter</label><div class="pass-wrap"><input id="newUsrPass" type="password" placeholder="Minimal 6 karakter"><button type="button" class="pass-eye" onclick="togglePassVis(\'newUsrPass\',this)" tabindex="-1"><i data-lucide="eye"></i></button></div></div>' +
       '<div><label>Hak Akses</label>' + roleSelectHtml + '</div>' +
     '</div>' +
     '<button class="act btn-ico" style="margin-top:12px" onclick="doAdminCreateUser()"><i data-lucide="user-plus"></i> Tambah Pengguna</button>' +
@@ -1614,7 +1637,7 @@ function pgUsers(){
       }), 'Belum ada pengguna') + '</div>' +
   '</div>';
 
-  attachClearOnInput(['newUsrEmail', 'newUsrNama', 'newUsrDiv', 'newUsrPass']);
+  attachClearOnInput(['newUsrEmail', 'newUsrNama', 'newUsrDiv']);
 }
 
 function confirmDeleteUser(encEmail, rawEmail){
@@ -1703,7 +1726,7 @@ function printAllQr(){
 }
 
 // Aksi CRUD dengan Optimistic UI & Konfirmasi Server Tunggal
-function callServer(fnName, args, optimisticFn, successTitle){
+var PENDING_MUTATIONS = []; try { PENDING_MUTATIONS = JSON.parse(localStorage.getItem('pendingMutationsV1') || '[]'); if (!Array.isArray(PENDING_MUTATIONS)) PENDING_MUTATIONS = []; } catch (e) { PENDING_MUTATIONS = []; } var MUTATION_SENDING = false; function savePendingMutations(){ try { localStorage.setItem('pendingMutationsV1', JSON.stringify(PENDING_MUTATIONS)); } catch (e) {} } function updatePendingIndicator(){ IS_BUSY = PENDING_MUTATIONS.length > 0; setSyncIndicator(PENDING_MUTATIONS.length > 0, PENDING_MUTATIONS.length ? PENDING_MUTATIONS.length + ' perubahan belum tersimpan' : 'Live Sync'); } window.addEventListener('beforeunload', function(e){ if (PENDING_MUTATIONS.length) { e.preventDefault(); e.returnValue = ''; } }); setTimeout(function(){ updatePendingIndicator(); processMutationQueue(); }, 3000); function enqueueMutation(fnName, args, successTitle, refreshAfter, kind, rollback){ PENDING_MUTATIONS.push({ id: genReqId(), fnName: fnName, args: args, successTitle: successTitle || '', refreshAfter: !!refreshAfter, kind: kind || '', rollback: rollback || null, attempts: 0 }); savePendingMutations(); updatePendingIndicator(); processMutationQueue(); } function finishMutation(item){ PENDING_MUTATIONS = PENDING_MUTATIONS.filter(function(x){ return x.id !== item.id; }); savePendingMutations(); } function rollbackMutation(item){ if (!item.rollback) return; var u = (STATE.unit || []).find(function(x){ return String(x.kode_unik) === String(item.rollback.kodeUnik); }); if (u) u.lokasi = item.rollback.lokasiLama; go(current); } function processMutationQueue(){ if (MUTATION_SENDING || !PENDING_MUTATIONS.length || !getSessionToken()) { updatePendingIndicator(); return; } MUTATION_SENDING = true; var item = PENDING_MUTATIONS[0]; updatePendingIndicator(); var runner = google.script.run.withSuccessHandler(function(r){ MUTATION_SENDING = false; if (r && r.ok) { finishMutation(item); if (item.kind === 'scan') { var isReturn = r.action === 'kembali'; if (r.rev && STATE) STATE.rev = r.rev; var su = (STATE.unit || []).find(function(x){ return String(x.kode_unik) === String(item.args[0]); }); if (su) su.status = isReturn ? 'Tersedia' : 'Dipinjam'; if (isReturn) STATE.pinjamAktif = (STATE.pinjamAktif || []).filter(function(x){ return String(x.kode_unik) !== String(item.args[0]); }); EXTERNAL_LAST_ACTION = r.action || 'pinjam'; EXTERNAL_BORROW_DONE = true; renderExternalScanPage(); } else { applyServerResponse(r, item.successTitle); if (item.refreshAfter) { if (STATE) STATE.rev = null; loadState(false); } } updatePendingIndicator(); processMutationQueue(); return; } if (r && r.conflict && item.attempts < 5) { item.attempts++; savePendingMutations(); updatePendingIndicator(); setTimeout(processMutationQueue, 1500); return; } if (r && /sesi|login/i.test(r.message || '')) { showAlert('warn', 'Sesi Berakhir', 'Perubahan tetap tersimpan di antrean. Login kembali untuk mengirimnya.'); updatePendingIndicator(); return; } finishMutation(item); rollbackMutation(item); if (item.kind === 'scan') { showAlert('err', 'Scan Gagal', (r && r.message) || 'Gagal mencatat hasil scan'); renderExternalScanPage(); } else { applyServerResponse(r, item.successTitle); } updatePendingIndicator(); processMutationQueue(); }).withFailureHandler(function(e){ MUTATION_SENDING = false; if (item.attempts < 5) { item.attempts++; savePendingMutations(); updatePendingIndicator(); setTimeout(processMutationQueue, 2000 * item.attempts); return; } finishMutation(item); rollbackMutation(item); showAlert('err', 'Kesalahan Server', e.message || 'Gagal berkomunikasi dengan server.'); loadState(false); updatePendingIndicator(); processMutationQueue(); }); var fullArgs = [getSessionToken()].concat(item.args).concat([item.id]); runner[item.fnName].apply(runner, fullArgs); } function callServer(fnName, args, optimisticFn, successTitle, refreshAfter){
   if (IS_BUSY) return;
   IS_BUSY = true;
   closeModal();
@@ -1714,18 +1737,47 @@ function callServer(fnName, args, optimisticFn, successTitle){
   }
 
   setSyncIndicator(true, 'Menyimpan...');
+  showAlert('ok', successTitle || 'Berhasil', 'Perubahan telah disimpan.');
   var runner = google.script.run
     .withSuccessHandler(function(r){
-      applyServerResponse(r, successTitle);
+      applyServerResponse(r, successTitle); if (r && r.ok && refreshAfter) { if (STATE) STATE.rev = null; loadState(false); }
     })
     .withFailureHandler(function(e){
       IS_BUSY = false;
       setSyncIndicator(false, 'Live Sync');
       showAlert('err', 'Kesalahan Server', e.message || 'Gagal berkomunikasi dengan server.');
-      loadState(false);
+      if (STATE && STATE.scanFotoDataUrl) SCAN_FOTO_DATAURL = STATE.scanFotoDataUrl;
+if (STATE && STATE.authenticated && EXTERNAL_UNIT_CODE && SCAN_FOTO_DATAURL) {
+  var preloadFoto = new Image();
+  preloadFoto.src = SCAN_FOTO_DATAURL;
+  preloadFoto.decode().then(function(){ SCAN_FOTO_CACHE[EXTERNAL_UNIT_CODE] = SCAN_FOTO_DATAURL; initView(STATE); }).catch(function(){ initView(STATE); });
+} else if (STATE && STATE.authenticated) { initView(STATE); } else { loadState(false); }
     });
-  var fullArgs = [getSessionToken()].concat(args).concat([genReqId()]);
+  enqueueMutation(fnName, args, successTitle, refreshAfter); return;
   runner[fnName].apply(runner, fullArgs);
+}
+
+var ADD_FOTO_DATA_URL = '';
+function previewAddFoto(input){
+  ADD_FOTO_DATA_URL = '';
+  var preview = document.getElementById('addFotoPreview');
+  var file = input.files && input.files[0];
+  if (!file) { if (preview) preview.innerHTML = ''; return; }
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var scale = Math.min(1, 800 / Math.max(img.width, img.height));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      var ctx = canvas.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      ADD_FOTO_DATA_URL = canvas.toDataURL('image/jpeg', 0.75);
+      if (preview) preview.innerHTML = '<img src="' + ADD_FOTO_DATA_URL + '" alt="Pratinjau foto barang" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px">';
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
 }
 
 function doCreateBarang(){
@@ -1771,7 +1823,8 @@ function doCreateBarang(){
   }
 
   var qty = rawQty;
-  callServer('apiCreateBarang', [kode, nama, qty], function(){
+  var bmnList = Array.from(document.querySelectorAll('.add-bmn')).map(function(x){ return x.value.trim(); });
+  callServer('apiCreateBarang', [kode, nama, qty, document.getElementById('addLokasi').value, ADD_FOTO_DATA_URL, bmnList], function(){
     var maxNum = 0;
     (STATE.unit || []).forEach(function(u){
       var n = parseInt(String(u.kode_unik || '').trim(), 10);
@@ -1786,9 +1839,9 @@ function doCreateBarang(){
     }
     for (var i = 0; i < qty; i++) {
       maxNum++;
-      STATE.unit.push({ kode_unik: String(maxNum).padStart(3, '0'), kode_barang: kode, nama: bNama, status: 'Tersedia', kondisi: 'Baik', bmn: '' });
+      STATE.unit.push({ kode_unik: String(maxNum).padStart(3, '0'), kode_barang: kode, nama: bNama, status: 'Tersedia', kondisi: 'Baik', bmn: bmnList[i] || '', lokasi: document.getElementById('addLokasi').value });
     }
-  }, 'Barang Ditambahkan');
+  }, 'Barang Ditambahkan', true);
 }
 
 function doUpdateBarang(kode){
@@ -1816,7 +1869,8 @@ function doUpdateBarang(kode){
     return showAlert('warn', 'Periksa Input Stok', 'Pastikan nama barang terisi dan jumlah stok sesuai batas.');
   }
 
-  callServer('apiUpdateBarang', [kode, namaBaru, totalBaru], function(){
+  var bmnMap = {}; document.querySelectorAll('.ed-bmn').forEach(function(x){ bmnMap[x.dataset.unit] = x.value.trim(); });
+  callServer('apiUpdateBarang', [kode, namaBaru, totalBaru, bmnMap], function(){
     var b = STATE.barang.find(function(x){ return String(x.kode) === String(kode); });
     if (b) { b.nama = namaBaru; b.total_unit = totalBaru; }
 
@@ -1844,9 +1898,9 @@ function doUpdateBarang(kode){
       }
     }
     STATE.unit.forEach(function(u){
-      if (String(u.kode_barang) === String(kode)) u.nama = namaBaru;
+      if (String(u.kode_barang) === String(kode)) { u.nama = namaBaru; if (bmnMap[u.kode_unik] !== undefined) u.bmn = bmnMap[u.kode_unik]; }
     });
-  }, 'Barang Diperbarui');
+  }, 'Barang Diperbarui', true);
 }
 
 function doDeleteBarang(kode){
@@ -1870,9 +1924,24 @@ function doUpdateUnitKondisi(kodeUnik, kondisiBaru){
     return showAlert('warn', 'Unit Sedang Dipinjam', 'Kembalikan unit ke status Tersedia terlebih dahulu sebelum mengubah kondisi.');
   }
 
-  callServer('apiUpdateUnitKondisi', [targetKode, kondisiBaru], function(){
+  callServer('apiUpdateUnitKondisi', [targetKode, kondisiBaru, u.kondisi || ''], function(){
     u.kondisi = kondisiBaru;
   }, 'Kondisi Diperbarui');
+}
+
+function doUnitAction(kodeUnik, selectEl){
+  var value = selectEl.value;
+  selectEl.value = '';
+  if (!value) return;
+  if (value === 'hapus') return confirmDeleteUnit(kodeUnik);
+  var parts = value.split(':');
+  if (parts[0] === 'status') return doSetUnitStatus(kodeUnik, parts[1]);
+  if (parts[0] === 'kondisi') return doUpdateUnitKondisi(kodeUnik, parts[1]);
+}
+
+function doUpdateUnitLokasi(kodeUnik, lokasiBaru, selectEl){
+  var u = (STATE.unit || []).find(function(x){ return String(x.kode_unik) === String(kodeUnik); });
+  var lokasiLama = u ? (u.lokasi || 'Belum diatur') : 'Belum diatur'; if (u) u.lokasi = lokasiBaru; setSyncIndicator(true, 'Menyimpan...'); showAlert('ok', 'Lokasi Diperbarui', 'Lokasi ' + kodeUnik + ' diubah menjadi ' + lokasiBaru + '.'); google.script.run.withSuccessHandler(function(r){ setSyncIndicator(false, 'Live Sync'); if (r && r.ok) { if (r.rev && STATE) STATE.rev = r.rev; } else { if (u) u.lokasi = lokasiLama; if (selectEl) selectEl.value = lokasiLama; showAlert('err', 'Operasi Ditolak', (r && r.message) || 'Gagal memproses permintaan.'); } }).withFailureHandler(function(e){ setSyncIndicator(false, 'Live Sync'); if (u) u.lokasi = lokasiLama; if (selectEl) selectEl.value = lokasiLama; showAlert('err', 'Kesalahan Server', e.message || 'Gagal berkomunikasi dengan server.'); }); enqueueMutation('apiUpdateUnitLokasi', [kodeUnik, lokasiBaru, lokasiLama], 'Lokasi Diperbarui', false, '', { kodeUnik: kodeUnik, lokasiLama: lokasiLama });
 }
 
 function doSetUnitStatus(kodeUnik, statusBaru){
@@ -1880,7 +1949,7 @@ function doSetUnitStatus(kodeUnik, statusBaru){
   var u = (STATE.unit || []).find(function(x){ return String(x.kode_unik).trim().toUpperCase() === targetKode; });
   if (!u) return showAlert('err', 'Tidak Ditemukan', 'Unit tidak ditemukan.');
 
-  callServer('apiSetUnitStatus', [targetKode, statusBaru], function(){
+  callServer('apiSetUnitStatus', [targetKode, statusBaru, u.status], function(){
     u.status = statusBaru;
     if (statusBaru === 'Tersedia') {
       for (var p = (STATE.pinjam || []).length - 1; p >= 0; p--) {
@@ -1914,13 +1983,11 @@ function doAdminCreateUser(){
   var elEmail = document.getElementById('newUsrEmail');
   var elNama = document.getElementById('newUsrNama');
   var elDiv = document.getElementById('newUsrDiv');
-  var elPass = document.getElementById('newUsrPass');
   var role = document.getElementById('newUsrRole').value;
 
   var email = elEmail.value.trim().toLowerCase();
   var nama = elNama.value.trim();
   var div = elDiv.value.trim();
-  var pass = elPass.value;
 
   var firstInvalid = null;
   if (!email) {
@@ -1948,7 +2015,7 @@ function doAdminCreateUser(){
     return showAlert('warn', 'Data Pengguna Belum Lengkap', 'Lengkapi semua kolom yang ditandai merah.');
   }
 
-  callServer('apiAdminCreateUser', [email, nama, div, pass, role], function(){
+  callServer('apiAdminCreateUser', [email, nama, div, role], function(){
     STATE.users.push({ email: email, nama: nama, divisi: div, role: role, terdaftar: new Date().toISOString() });
     STATE.borrowers.push({ email: email, nama: nama, divisi: div });
   }, 'Pengguna Ditambahkan');
@@ -1956,7 +2023,7 @@ function doAdminCreateUser(){
 
 function doSetRole(encEmail, role){
   var raw = decodeURIComponent(encEmail).toLowerCase();
-  callServer('apiSetRole', [encEmail, role], function(){
+  var usrLama = STATE.users.find(function(x){ return String(x.email).toLowerCase() === raw; }); callServer('apiSetRole', [encEmail, role, usrLama ? usrLama.role : ''], function(){
     var usr = STATE.users.find(function(x){ return String(x.email).toLowerCase() === raw; });
     if (usr) usr.role = role;
   }, 'Role Diperbarui');
@@ -1984,7 +2051,12 @@ refreshIcons();
 if (typeof OAUTH_ERROR === 'string' && OAUTH_ERROR){
   setTimeout(function(){ showAlert('err', 'Login Google Gagal', OAUTH_ERROR); }, 400);
 }
-loadState(false);
+if (STATE && STATE.scanFotoDataUrl) SCAN_FOTO_DATAURL = STATE.scanFotoDataUrl;
+if (STATE && STATE.authenticated && EXTERNAL_UNIT_CODE && SCAN_FOTO_DATAURL) {
+  var preloadFoto = new Image();
+  preloadFoto.src = SCAN_FOTO_DATAURL;
+  preloadFoto.decode().then(function(){ SCAN_FOTO_CACHE[EXTERNAL_UNIT_CODE] = SCAN_FOTO_DATAURL; initView(STATE); }).catch(function(){ initView(STATE); });
+} else if (STATE && STATE.authenticated) { initView(STATE); } else { loadState(false); }
 </script>
 </body>
 </html>
